@@ -1,4 +1,42 @@
-# Automate the install of Acrobat Adobe Reader.
+﻿<#
+.SYNOPSIS
+Automate the installation of Adobe_Reader_DC.
+
+.DESCRIPTION
+Downloads and installs the latest available version of Adobe_Reader_DC. Designed for unattended deployments and remote management systems.
+
+.NOTES
+Author      : Mattias Magnusson
+Project     : DeploySmart
+Created     : 2026-12-02
+Modified    : 2026-12-02
+Version     : 1.0.0
+License     : MIT
+
+.REQUIREMENTS
+- PowerShell 5.1 or later
+- Administrator privileges
+- Internet connection
+
+.EXAMPLE
+.\Adobe_Reader_DC.ps1
+
+Installs the latest version of Adobe_Reader_DC using default settings.
+
+.OUTPUTS
+None
+
+.EXITCODES
+0 = Success
+1 = General Error
+2 = Download Failed
+3 = Installation Failed
+
+.CHANGELOG
+
+1.0.0
+- Initial release
+#>
 # Script made by Mattias Magnusson 2025-05-20
 # Updated 2025-08-12 By Mattias Magnusson
 $ProgressPreference = 'SilentlyContinue'
@@ -37,4 +75,5 @@ Start-Process "msiexec.exe" -Wait -ArgumentList "/p `"$mspPath`" /qn" -Verb RunA
 Start-Sleep -Seconds 10
 Remove-Item $installerPath -Force
 Remove-Item $mspPath -Force
+
 

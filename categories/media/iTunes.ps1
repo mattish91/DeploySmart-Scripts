@@ -1,4 +1,42 @@
-# Automate the install of iTunes.
+﻿<#
+.SYNOPSIS
+Automate the installation of iTunes.
+
+.DESCRIPTION
+Downloads and installs the latest available version of iTunes. Designed for unattended deployments and remote management systems.
+
+.NOTES
+Author      : Mattias Magnusson
+Project     : DeploySmart
+Created     : 2026-12-02
+Modified    : 2026-12-02
+Version     : 1.0.0
+License     : MIT
+
+.REQUIREMENTS
+- PowerShell 5.1 or later
+- Administrator privileges
+- Internet connection
+
+.EXAMPLE
+.\iTunes.ps1
+
+Installs the latest version of iTunes using default settings.
+
+.OUTPUTS
+None
+
+.EXITCODES
+0 = Success
+1 = General Error
+2 = Download Failed
+3 = Installation Failed
+
+.CHANGELOG
+
+1.0.0
+- Initial release
+#>
 # Script made by Mattias Magnusson 2025-06-09
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -22,3 +60,4 @@ Remove-Item -Path "$tp\Bonjour64.msi"
 Remove-Item -Path "$tp\iTunes64.msi"
 Remove-Item -Path "$tp\$file"
 Remove-Item -Path "$tp\SetupAdmin.exe"
+

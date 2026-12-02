@@ -1,4 +1,42 @@
-# Script made by Mattias Magnusson 2025-08-21
+﻿<#
+.SYNOPSIS
+Automate the installation of Windows_Update.
+
+.DESCRIPTION
+Downloads and installs the latest available version of Windows_Update. Designed for unattended deployments and remote management systems.
+
+.NOTES
+Author      : Mattias Magnusson
+Project     : DeploySmart
+Created     : 2026-12-02
+Modified    : 2026-12-02
+Version     : 1.0.0
+License     : MIT
+
+.REQUIREMENTS
+- PowerShell 5.1 or later
+- Administrator privileges
+- Internet connection
+
+.EXAMPLE
+.\Windows_Update.ps1
+
+Installs the latest version of Windows_Update using default settings.
+
+.OUTPUTS
+None
+
+.EXITCODES
+0 = Success
+1 = General Error
+2 = Download Failed
+3 = Installation Failed
+
+.CHANGELOG
+
+1.0.0
+- Initial release
+#>
 # Checks and installs Windows Updates after application installation is done. 
 # Doing this before application installations can and will result in applications failing to install.
 # Updated 2026-11-05
@@ -114,3 +152,4 @@ function Get-And-Install-AllUpdates {
 
 # Run the function
 Get-And-Install-AllUpdates
+

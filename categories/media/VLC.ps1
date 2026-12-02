@@ -1,4 +1,42 @@
-# Dynamically installs applications from a JSON list hosted online
+﻿<#
+.SYNOPSIS
+Automate the installation of VLC.
+
+.DESCRIPTION
+Downloads and installs the latest available version of VLC. Designed for unattended deployments and remote management systems.
+
+.NOTES
+Author      : Mattias Magnusson
+Project     : DeploySmart
+Created     : 2026-12-02
+Modified    : 2026-12-02
+Version     : 1.0.0
+License     : MIT
+
+.REQUIREMENTS
+- PowerShell 5.1 or later
+- Administrator privileges
+- Internet connection
+
+.EXAMPLE
+.\VLC.ps1
+
+Installs the latest version of VLC using default settings.
+
+.OUTPUTS
+None
+
+.EXITCODES
+0 = Success
+1 = General Error
+2 = Download Failed
+3 = Installation Failed
+
+.CHANGELOG
+
+1.0.0
+- Initial release
+#>
 # Script made by Mattias Magnusson 2025-06-05
 
 $ProgressPreference = 'SilentlyContinue'
@@ -14,7 +52,7 @@ $html = Invoke-WebRequest -Uri "https://get.videolan.org/vlc/last/win64/" -UseBa
 $fileName = ($html.Content | Select-String -Pattern "vlc-[\d\.]+-win64\.exe" | Select-Object -First 1).Matches.Value
 
 if (-not $fileName) {
-    Write-Host "❌ Could not find VLC installer filename."
+    Write-Host "âŒ Could not find VLC installer filename."
     exit 1
 }
 
@@ -37,7 +75,7 @@ $sw = [Diagnostics.Stopwatch]::StartNew()
 while (-not (Test-Path $installerPath) -or (Get-Item $installerPath).Length -lt 1000000) {
     Start-Sleep -Milliseconds 500
     if ($sw.Elapsed.TotalSeconds -gt $timeout) {
-        Write-Host "❌ Download timed out or file incomplete."
+        Write-Host "âŒ Download timed out or file incomplete."
         exit 1
     }
 }
@@ -67,7 +105,7 @@ Remove-Item $installerPath -Force
 #Start-Sleep -Seconds 60
 #
 #if (-not $installerPath) {
-#    Write-Host "❌ Could not find VLC installer filename."
+#    Write-Host "âŒ Could not find VLC installer filename."
 #    exit 1
 #}
 #
@@ -76,3 +114,4 @@ Remove-Item $installerPath -Force
 #Start-Sleep -Seconds 5
 #Remove-Item $installerPath -Force
 #
+

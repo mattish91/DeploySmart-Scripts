@@ -51,24 +51,30 @@ categories/
 │
 ├─ browsers/
 ├─ business/
-├─ development
-├─ gaming
+├─ development/
+├─ gaming/
 ├─ media/
-├─ meeting
+├─ meeting/
 ├─ office/
 │   └─ assets/
 ├─ security/
 │   └─ assets/
 └─ utilities/
+
+template/
+└─ script-template.ps1
 ```
 
 ### Category Overview
 
 | Category | Description |
 |-----------|------------|
-| business | Identity, collaboration and business applications |
 | browsers | Web browsers and related tools |
+| business | Identity, collaboration and business applications |
+| development | Development tools and IDEs |
+| gaming | Gaming platforms and applications |
 | media | Media playback and creative applications |
+| meeting | Meeting and communication applications |
 | office | Microsoft Office deployment and productivity tools |
 | security | Security, antivirus and compliance tools |
 | utilities | General productivity and system utilities |
@@ -109,7 +115,96 @@ Application names, categories and script locations are determined directly from 
 
 ---
 
-## Optional Metadata
+## Script Metadata Standard
+
+All scripts in this repository should include standardized PowerShell comment-based help metadata at the top of each file. This enables DeploySmart to display rich information in the script marketplace.
+
+### Required Metadata Fields
+
+| Field | Description | Example |
+|-------|-------------|---------|
+| `.SYNOPSIS` | Brief one-line description | `Automate the installation of Mozilla Firefox.` |
+| `.DESCRIPTION` | Detailed description of functionality | `Downloads and installs the latest available version of Mozilla Firefox. Designed for unattended deployments and remote management systems.` |
+| `.NOTES` | Author, project, dates, version, license | See template below |
+| `.REQUIREMENTS` | Prerequisites for running the script | `- PowerShell 5.1 or later`<br>`- Administrator privileges`<br>`- Internet connection` |
+| `.EXAMPLE` | Usage example with description | `.\Firefox.ps1`<br>`Installs the latest version of Firefox using default settings.` |
+| `.OUTPUTS` | What the script outputs | `None` |
+| `.EXITCODES` | Standardized exit codes | `0 = Success`<br>`1 = General Error`<br>`2 = Download Failed`<br>`3 = Installation Failed` |
+| `.CHANGELOG` | Version history | `1.0.0`<br>`- Initial release` |
+
+### Complete Metadata Template
+
+```powershell
+<#
+.SYNOPSIS
+Brief one-line description of the script.
+
+.DESCRIPTION
+Detailed description of what this script does, how it works, and any important notes.
+
+.NOTES
+Author      : Mattias Magnusson
+Project     : DeploySmart
+Created     : YYYY-MM-DD
+Modified    : YYYY-MM-DD
+Version     : 1.0.0
+License     : MIT
+
+.REQUIREMENTS
+- PowerShell 5.1 or later
+- Administrator privileges
+- Internet connection
+
+.EXAMPLE
+.\ScriptName.ps1
+
+Description of what this example does.
+
+.OUTPUTS
+None
+
+.EXITCODES
+0 = Success
+1 = General Error
+2 = Download Failed
+3 = Installation Failed
+
+.CHANGELOG
+
+1.0.0
+- Initial release
+#>
+```
+
+A ready-to-use template is available at: `template/script-template.ps1`
+
+### Automatic Metadata Addition
+
+To add metadata to existing scripts, use the provided utility:
+
+```powershell
+.\Add-ScriptMetadata.ps1
+```
+
+This script will:
+- Scan all `.ps1` files in `categories/`
+- Add standardized metadata headers where missing
+- Preserve existing code and any existing metadata
+- Use file creation/modification dates for Created/Modified fields
+
+Use `-WhatIf` to preview changes:
+```powershell
+.\Add-ScriptMetadata.ps1 -WhatIf
+```
+
+Use `-Force` to update scripts that already have metadata:
+```powershell
+.\Add-ScriptMetadata.ps1 -Force
+```
+
+---
+
+## Optional Metadata Files
 
 Additional application information may be provided through optional metadata files.
 
@@ -131,26 +226,6 @@ Metadata files may contain:
 - License information
 
 Scripts remain discoverable even if metadata files are not present.
-
----
-
-## Script Documentation
-
-Scripts should include PowerShell comment-based help whenever possible.
-
-Example:
-
-```powershell
-<#
-.SYNOPSIS
-Installs Mozilla Firefox.
-
-.DESCRIPTION
-Downloads and installs Mozilla Firefox using official sources.
-#>
-```
-
-This information may be used by DeploySmart to generate application descriptions and deployment information.
 
 ---
 
